@@ -59,11 +59,11 @@ Blocks of your own need a margin too. Write it in `:where()`, so Proza can still
 
 ```css
 .prose :where(.embed) {
-  margin-block: var(--_prose-gap-lg);
+  margin-block: var(--prose-gap-lg);
 }
 ```
 
-The `--_prose` variables are internal: read them, but don't set them.
+Proza calculates the gaps from the font size and the line height, so change those two instead of a gap.
 
 ### Tailwind CSS
 
