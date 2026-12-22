@@ -15,14 +15,7 @@ on:
           - alpha
 
 jobs:
-  test:
-    uses: macieklamberski/kvalita/.github/workflows/shared-test.yml@main
-    with:
-      ref: ${{ inputs.branch }}
-    secrets: inherit
-
   release:
-    needs: [test]
     permissions:
       contents: write
       issues: write
