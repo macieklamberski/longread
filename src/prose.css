@@ -78,7 +78,7 @@
   :where(h1, h2, h3, h4, h5, h6) {
     margin-block: var(--prose-gap-xl) var(--prose-gap-md);
     font-weight: 600;
-    line-height: 1.2;
+    line-height: max(var(--prose-leading, 1.6) * 0.75, 1.1);
     color: var(--prose-color-heading, inherit);
   }
 
@@ -251,7 +251,7 @@
     padding: 0.75em 1em;
     margin-block: var(--prose-gap-lg);
     font-weight: 400;
-    line-height: 1.7;
+    line-height: calc(var(--prose-leading, 1.6) * 1.0625);
     overflow-wrap: break-word;
     white-space: pre-wrap;
   }
@@ -314,7 +314,7 @@
   :where(figcaption) {
     margin-block: var(--prose-gap-sm);
     font-size: 0.875em;
-    line-height: 1.5;
+    line-height: calc(var(--prose-leading, 1.6) * 0.9375);
     color: var(--prose-color-caption, inherit);
   }
 

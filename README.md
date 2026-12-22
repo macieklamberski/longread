@@ -36,7 +36,7 @@ Set a variable on the prose element or on any element above it:
 | Variable<sup>1</sup> | Default | Sets |
 | --- | --- | --- |
 | `--prose-font-size` | `1rem` | Body text. Every other size and gap follows it |
-| `--prose-leading` | `1.6` | Line height of body text. Every gap follows it |
+| `--prose-leading` | `1.6` | Line height of body text. Every other line height and gap follows it |
 | `--prose-font-code` | `ui-monospace, monospace` | Font of code and keyboard keys |
 | `--prose-color-text` | inherited | Body text |
 | `--prose-color-strong` | inherited | Links, bold text, terms and table headers |
@@ -51,7 +51,7 @@ Set a variable on the prose element or on any element above it:
 
 Give the font size an absolute unit such as `rem`, and the line height a plain number. An `em` size would make the gaps differ between elements, and a line height with a unit breaks them.
 
-Changing the line height alone makes the whole text denser or looser, since every gap is a fraction of a line.
+Changing the line height alone makes the whole text denser or looser, since every other line height and gap is a fraction of it.
 
 ### Custom blocks
 
@@ -104,12 +104,14 @@ Code in `<pre><code>` scrolls sideways on its own. A wide table needs a wrapper 
 
 Body text defaults to 1.6. Oliver Schöndorfer puts the range for reading text on a desktop [at around 1.5 to 1.6](https://pimpmytype.com/line-length-line-height/) for lines of 60 to 80 characters, with less for shorter lines and for headings. Other sources go lower: Butterick recommends [120% to 145%](https://practicaltypography.com/line-spacing.html), and iA calls [140% a good benchmark](https://ia.net/topics/responsive-typography-the-basics) for screens. A project with a narrow column can lower it.
 
-| Text | Line height |
-| --- | --- |
-| Body, quotes, tables | `--prose-leading`, 1.6 by default |
-| Headings | 1.2 |
-| Captions | 1.5 |
-| Code blocks | 1.7 |
+The other line heights are fractions of the body's, so one setting changes them all:
+
+| Text | Of the body line height | By default |
+| --- | --- | --- |
+| Body, quotes, tables | 1 | 1.6 |
+| Headings | 0.75, but at least 1.1 | 1.2 |
+| Captions | 0.9375 | 1.5 |
+| Code blocks | 1.0625 | 1.7 |
 
 ### Gaps
 
