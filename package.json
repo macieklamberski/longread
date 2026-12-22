@@ -1,0 +1,43 @@
+{
+  "name": "proza",
+  "description": "Typographic styles for long-form text in plain CSS: spacing, sizes and line heights, with no colors or fonts.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/macieklamberski/proza.git"
+  },
+  "homepage": "https://npmjs.com/proza",
+  "bugs": {
+    "url": "https://github.com/macieklamberski/proza/issues"
+  },
+  "license": "MIT",
+  "author": "Maciej Lamberski",
+  "sideEffects": [
+    "*.css"
+  ],
+  "keywords": [
+    "css",
+    "prose",
+    "typography",
+    "tailwindcss"
+  ],
+  "type": "module",
+  "exports": {
+    "./prose.css": "./src/prose.css",
+    "./compact.css": "./src/compact.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src"
+  ],
+  "kvalita": {
+    "nodeFloor": 18
+  },
+  "scripts": {
+    "prepare": "lefthook install",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "kvalita": "^1.54.0"
+  }
+}
