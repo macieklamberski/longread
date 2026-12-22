@@ -1,6 +1,6 @@
 {
   "name": "proza",
-  "description": "Typographic styles for long-form text in plain CSS: spacing, sizes and line heights, with no colors or fonts.",
+  "description": "Opinionated typography for long-form text in plain CSS, with settings for the size, line height, code font and colors.",
   "repository": {
     "type": "git",
     "url": "https://github.com/macieklamberski/proza.git"

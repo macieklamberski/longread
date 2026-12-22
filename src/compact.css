@@ -1,0 +1,8 @@
+/* Halves every gap, for short text such as a card or a summary. */
+.prose-compact {
+  --_prose-line: calc(var(--_prose-size) * var(--_prose-leading) * 0.5);
+
+  :where(li) {
+    margin-block: 0;
+  }
+}

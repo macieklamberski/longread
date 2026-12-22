@@ -1,0 +1,417 @@
+/* The README explains the values: see its Specification section. */
+
+/*
+ * The --_prose variables are internal. The public ones, such as --prose-font-size, are read with a
+ * fallback and never declared here, so a project can set them on any element above the text.
+ */
+:where(.prose) {
+  --_prose-size: var(--prose-font-size, 1rem);
+  --_prose-leading: var(--prose-leading, 1.6);
+
+  /*
+   * Gaps are fractions of one line of body text, so they follow both the font size and the line
+   * height. They are absolute lengths: an em margin would grow under large headings and shrink
+   * around pre and blockquote.
+   */
+  --_prose-line: calc(var(--_prose-size) * var(--_prose-leading));
+  --_prose-gap-xs: calc(var(--_prose-line) * 0.25);
+  --_prose-gap-sm: calc(var(--_prose-line) * 0.375);
+  --_prose-gap-md: calc(var(--_prose-line) * 0.75);
+  --_prose-gap-lg: var(--_prose-line);
+  --_prose-gap-xl: calc(var(--_prose-line) * 1.25);
+  --_prose-border: var(--prose-color-border, currentcolor);
+}
+
+/*
+ * Every element sits in :where(), so each rule has the specificity of one class. It beats a reset
+ * such as `p { margin: 0 }` and loses to a project's `.prose p`. With specificity equal across
+ * the file, the order of the rules decides.
+ */
+.prose {
+  font-size: var(--_prose-size);
+  line-height: var(--_prose-leading);
+  color: var(--prose-color-text, inherit);
+
+  /* Blocks. */
+
+  :where(div, p, dl) {
+    margin-block: var(--_prose-gap-md);
+  }
+
+  /* Grouped content: the larger gaps collapse to the small one. */
+
+  :where(figure, figcaption, li, dd, dt, th, td) > :where(*) {
+    --_prose-gap-md: var(--_prose-gap-sm);
+    --_prose-gap-lg: var(--_prose-gap-sm);
+    --_prose-gap-xl: var(--_prose-gap-sm);
+  }
+
+  /* Links. */
+
+  :where(a) {
+    padding-block: 0.25em;
+    font-weight: 500;
+    color: var(--prose-color-strong, inherit);
+    text-decoration-line: underline;
+    text-decoration-thickness: min(0.1em, 3px);
+    text-decoration-color: color-mix(in srgb, currentcolor 50%, transparent);
+    text-underline-offset: 0.1em;
+  }
+
+  @media (hover: hover) {
+    :where(a:hover) {
+      text-decoration-color: currentcolor;
+    }
+  }
+
+  /* Inline text. */
+
+  :where(strong, b) {
+    font-weight: 600;
+    color: var(--prose-color-strong, inherit);
+  }
+
+  :where(em, i) {
+    font-style: italic;
+  }
+
+  :where(del, s) {
+    text-decoration-line: line-through;
+  }
+
+  /* Headings. */
+
+  :where(h1, h2, h3, h4, h5, h6) {
+    margin-block: var(--_prose-gap-xl) var(--_prose-gap-md);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--prose-color-heading, inherit);
+  }
+
+  :where(h1, h2, h3, h4, h5, h6) :where(strong, b) {
+    font-weight: 700;
+    color: inherit;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6) :where(a) {
+    font-weight: inherit;
+    color: inherit;
+  }
+
+  :where(h1) {
+    font-size: 1.875em;
+  }
+
+  :where(h2) {
+    font-size: 1.5em;
+  }
+
+  :where(h3) {
+    font-size: 1.25em;
+  }
+
+  :where(h1, h2, h3) {
+    letter-spacing: -0.01em;
+  }
+
+  :where(h4) {
+    font-size: 1.125em;
+  }
+
+  :where(h5) {
+    font-size: 1em;
+  }
+
+  :where(h6) {
+    font-size: 0.875em;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+  }
+
+  /* Fragment targets stay clear of the top edge when jumped to. */
+
+  :where([id], a[name]) {
+    scroll-margin-top: var(--_prose-gap-xl);
+  }
+
+  /* Lists. */
+
+  :where(ol, ul) {
+    padding-inline-start: 1.5em;
+    margin-block: var(--_prose-gap-md);
+  }
+
+  :where(ul) {
+    list-style-type: disc;
+  }
+
+  :where(ol) {
+    list-style-type: decimal;
+  }
+
+  :where(ol[type='A']) {
+    list-style-type: upper-alpha;
+  }
+
+  :where(ol[type='a']) {
+    list-style-type: lower-alpha;
+  }
+
+  :where(ol[type='I']) {
+    list-style-type: upper-roman;
+  }
+
+  :where(ol[type='i']) {
+    list-style-type: lower-roman;
+  }
+
+  /*
+   * HTML matches the values of type in any case, so the rules above can't tell A from a. The s flag
+   * can, in browsers that support it.
+   */
+
+  :where(ol[type='A' s]) {
+    list-style-type: upper-alpha;
+  }
+
+  :where(ol[type='a' s]) {
+    list-style-type: lower-alpha;
+  }
+
+  :where(ol[type='I' s]) {
+    list-style-type: upper-roman;
+  }
+
+  :where(ol[type='i' s]) {
+    list-style-type: lower-roman;
+  }
+
+  :where(ol, ul) > :where(li)::marker {
+    font-weight: 400;
+  }
+
+  :where(li) {
+    margin-block: var(--_prose-gap-sm);
+  }
+
+  /* Definition lists. */
+
+  :where(dt) {
+    margin-block-start: var(--_prose-gap-md);
+    font-weight: 600;
+    color: var(--prose-color-strong, inherit);
+  }
+
+  :where(dd) {
+    padding-inline-start: 1.5em;
+    margin-block-start: var(--_prose-gap-xs);
+    margin-inline-start: 0;
+  }
+
+  /* Horizontal rule. */
+
+  :where(hr) {
+    height: 0;
+    margin-block: var(--_prose-gap-xl);
+    border-color: var(--_prose-border);
+    border-style: solid;
+    border-width: 1px 0 0;
+  }
+
+  /* Blockquote. */
+
+  :where(blockquote) {
+    padding-inline-start: 1.25em;
+    margin-block: var(--_prose-gap-lg);
+    margin-inline: 0.25em 0;
+    font-size: 0.9375em;
+    font-style: italic;
+    border-inline-start: calc(var(--_prose-size) * 0.25) solid var(--_prose-border);
+  }
+
+  /* Code. */
+
+  :where(code, pre, kbd) {
+    font-family: var(--prose-font-code, ui-monospace, monospace);
+    font-size: 0.8em;
+    background-color: var(--prose-color-code-bg, transparent);
+    border-radius: 0.2em;
+  }
+
+  :where(code, pre) {
+    color: var(--prose-color-code, inherit);
+  }
+
+  :where(code, kbd) {
+    padding: 0.15em 0.25em;
+  }
+
+  :where(kbd) {
+    box-shadow:
+      0 0 0 1px var(--_prose-border),
+      0 2px 0 var(--_prose-border);
+  }
+
+  :where(pre) {
+    padding: 0.75em 1em;
+    margin-block: var(--_prose-gap-lg);
+    font-weight: 400;
+    line-height: 1.7;
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
+  }
+
+  :where(pre) :where(code) {
+    padding: 0;
+    font-size: inherit;
+    color: inherit;
+    background-color: transparent;
+    border-radius: 0;
+  }
+
+  /*
+   * The code scrolls inside the pre, so the background and anything placed in the corner of the
+   * pre stay still. The padding moves to the code, which lets the text scroll under it. Vertical
+   * overflow is hidden so a vertical gesture scrolls the page.
+   */
+
+  :where(pre:has(> code)) {
+    padding: 0;
+  }
+
+  :where(pre > code) {
+    display: block;
+    padding: 0.75em 1em;
+    overflow: auto hidden;
+    white-space: pre;
+  }
+
+  /* Highlight. The text color shows through as the default, which stays readable on any theme. */
+
+  :where(mark) {
+    padding: 0.1em 0.2em;
+    color: inherit;
+    background-color: var(--prose-color-mark-bg, color-mix(in srgb, currentcolor 15%, transparent));
+    border-radius: 0.2em;
+  }
+
+  /* Media. */
+
+  :where(img, picture, video, audio[controls]) {
+    display: block;
+    max-width: 100%;
+    margin-block: var(--_prose-gap-lg);
+  }
+
+  :where(img, video) {
+    height: auto;
+  }
+
+  :where(picture) :where(img) {
+    margin-block: 0;
+  }
+
+  :where(figure) {
+    margin-block: var(--_prose-gap-lg);
+    margin-inline: 0;
+  }
+
+  :where(figcaption) {
+    margin-block: var(--_prose-gap-sm);
+    font-size: 0.875em;
+    line-height: 1.5;
+    color: var(--prose-color-caption, inherit);
+  }
+
+  /* Tables. */
+
+  :where(table) {
+    width: 100%;
+    margin-block: var(--_prose-gap-xl);
+    font-size: 0.9375em;
+    line-height: var(--_prose-leading);
+    border-collapse: collapse;
+  }
+
+  :where(thead, tbody tr:not(:last-child)) {
+    border-block-end: 1px solid var(--_prose-border);
+  }
+
+  :where(tfoot) {
+    border-block-start: 1px solid var(--_prose-border);
+  }
+
+  :where(th, td) {
+    padding: var(--_prose-gap-sm);
+    vertical-align: baseline;
+    text-align: start;
+  }
+
+  :where(th) {
+    font-weight: 600;
+    color: var(--prose-color-strong, inherit);
+  }
+
+  :where(th, td):where(:first-child) {
+    padding-inline-start: 0;
+  }
+
+  :where(th, td):where(:last-child) {
+    padding-inline-end: 0;
+  }
+
+  /* The outer rows sit flush with the table's edges, whichever section holds them. */
+
+  :where(thead, tbody, tfoot):where(:first-child) > :where(tr:first-child) > :where(th, td) {
+    padding-block-start: 0;
+  }
+
+  :where(thead, tbody, tfoot):where(:last-child) > :where(tr:last-child) > :where(th, td) {
+    padding-block-end: 0;
+  }
+
+  /* A wrapper that scrolls a wide table sideways. */
+
+  :where([data-table]) {
+    margin-block: var(--_prose-gap-xl);
+    overflow: auto hidden;
+  }
+
+  :where([data-table] > table) {
+    margin-block: 0;
+  }
+
+  /* Margin resets. They come last, since they have to win over every margin above. */
+
+  :where(hr, h1, h2, h3, h4, h5, h6) + :where(*) {
+    margin-block-start: 0;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6) + :where(h1, h2, h3, h4, h5, h6) {
+    margin-block-start: var(--_prose-gap-md);
+  }
+
+  :where(th, td) > :where(:first-child) {
+    margin-block-start: 0;
+  }
+
+  :where(th, td) > :where(:last-child) {
+    margin-block-end: 0;
+  }
+
+  /* CSS has no recursive child selector, so the first and last child resets go four levels deep. */
+
+  > :first-child,
+  > :first-child > :first-child,
+  > :first-child > :first-child > :first-child,
+  > :first-child > :first-child > :first-child > :first-child {
+    margin-block-start: 0;
+  }
+
+  > :last-child,
+  > :last-child > :last-child,
+  > :last-child > :last-child > :last-child,
+  > :last-child > :last-child > :last-child > :last-child {
+    margin-block-end: 0;
+  }
+}
