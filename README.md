@@ -61,16 +61,6 @@ Mark a block of your own, such as an embed, with `data-block`. It gets the same 
 <div class="embed" data-block>…</div>
 ```
 
-When the HTML can't be changed, set the margin in CSS. Write it in `:where()`, so Proza can still remove it at the start and the end:
-
-```css
-.prose :where(.embed) {
-  margin-block: var(--prose-gap-lg);
-}
-```
-
-Proza calculates the gaps from the font size and the line height, so change those two instead of a gap.
-
 ### Exceptions
 
 Everything outside the settings is fixed. For an exception, write a rule such as `.prose h2`, which wins over Proza.
