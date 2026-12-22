@@ -33,7 +33,7 @@ Set a variable on that element or on any element above it:
 }
 ```
 
-| Variable<sup>1</sup> | Default | Sets |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Variable<sup>1</sup>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Default | Sets |
 | --- | --- | --- |
 | `--longread-font-size` | `1rem` | Body text. Every other size and gap follows it |
 | `--longread-leading` | `1.6` | Body line height. Others and gaps follow it |
