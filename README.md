@@ -8,7 +8,7 @@ Typographic styles for long-form text in plain CSS. Proza decides the spacing, t
 ## Usage
 
 ```bash
-bun add proza
+npm install proza
 ```
 
 Import the stylesheet and put the `prose` class on the element that holds the text:
@@ -20,8 +20,6 @@ Import the stylesheet and put the `prose` class on the element that holds the te
 ```html
 <article class="prose">…</article>
 ```
-
-Keep the page title outside that element. The heading scale starts below a typical title, so an `h1` inside the text never competes with it.
 
 ### Settings
 
@@ -46,7 +44,7 @@ Set a variable on the prose element or on any element above it:
 | `--prose-color-caption` | inherited | Captions |
 | `--prose-color-code` | inherited | Text of code |
 | `--prose-color-code-bg` | transparent | Background of code and keyboard keys |
-| `--prose-color-mark-bg` | a tint of the text color | Background of highlights |
+| `--prose-color-mark-bg` | the text color at 15% opacity | Background of highlights |
 | `--prose-color-border` | the text color | Lines of quotes, tables, rules and keyboard keys |
 
 Give the font size an absolute unit such as `rem`, and the line height a plain number. An `em` size would make the gaps differ between elements, and a line height with a unit breaks them.
