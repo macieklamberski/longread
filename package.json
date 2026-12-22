@@ -1,13 +1,13 @@
 {
-  "name": "proza",
+  "name": "longread",
   "description": "Opinionated typography for long-form text in plain CSS, with settings for the size, line height, code font and colors.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/macieklamberski/proza.git"
+    "url": "https://github.com/macieklamberski/longread.git"
   },
-  "homepage": "https://npmjs.com/proza",
+  "homepage": "https://npmjs.com/longread",
   "bugs": {
-    "url": "https://github.com/macieklamberski/proza/issues"
+    "url": "https://github.com/macieklamberski/longread/issues"
   },
   "license": "MIT",
   "author": "Maciej Lamberski",
@@ -22,8 +22,11 @@
   ],
   "type": "module",
   "exports": {
-    "./prose.css": "./src/prose.css",
-    "./compact.css": "./src/compact.css",
+    ".": {
+      "style": "./src/longread.css",
+      "default": "./src/longread.css"
+    },
+    "./longread.css": "./src/longread.css",
     "./package.json": "./package.json"
   },
   "files": [

@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "proza",
+      "name": "longread",
       "devDependencies": {
         "kvalita": "^1.54.0",
       },

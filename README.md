@@ -1,51 +1,51 @@
-# Proza
+# Longread
 
-[![npm version](https://img.shields.io/npm/v/proza.svg)](https://www.npmjs.com/package/proza)
-[![license](https://img.shields.io/npm/l/proza.svg)](https://github.com/macieklamberski/proza/blob/main/LICENSE)
+[![npm version](https://img.shields.io/npm/v/longread.svg)](https://www.npmjs.com/package/longread)
+[![license](https://img.shields.io/npm/l/longread.svg)](https://github.com/macieklamberski/longread/blob/main/LICENSE)
 
-Typographic styles for long-form text in plain CSS. Proza decides the spacing, the heading scale, line heights, weights, lists, quotes, code and tables. The project sets the base size, the line height, the code font and the colors.
+Typographic styles for long-form text in plain CSS. Longread decides the spacing, the heading scale, line heights, weights, lists, quotes, code and tables. The project sets the base size, the line height, the code font and the colors.
 
 ## Usage
 
 ```bash
-npm install proza
+npm install longread
 ```
 
-Import the stylesheet and put the `prose` class on the element that holds the text:
+Import the stylesheet and put the `longread` class on the element that holds the text:
 
 ```css
-@import 'proza/prose.css';
+@import 'longread';
 ```
 
 ```html
-<article class="prose">…</article>
+<article class="longread">…</article>
 ```
 
 ### Settings
 
-Set a variable on the prose element or on any element above it:
+Set a variable on that element or on any element above it:
 
 ```css
-.prose {
-  --prose-font-size: 1.125rem;
-  --prose-leading: 1.5;
-  --prose-color-heading: black;
+.longread {
+  --longread-font-size: 1.125rem;
+  --longread-leading: 1.5;
+  --longread-color-heading: black;
 }
 ```
 
 | Variable<sup>1</sup> | Default | Sets |
 | --- | --- | --- |
-| `--prose-font-size` | `1rem` | Body text. Every other size and gap follows it |
-| `--prose-leading` | `1.6` | Body line height. Others and gaps follow it |
-| `--prose-font-code` | `ui-monospace, monospace` | Font of code and keyboard keys |
-| `--prose-color-text` | inherited | Body text |
-| `--prose-color-strong` | inherited | Links, bold text, terms and table headers |
-| `--prose-color-heading` | inherited | Headings |
-| `--prose-color-caption` | inherited | Captions |
-| `--prose-color-code` | inherited | Text of code |
-| `--prose-color-code-bg` | transparent | Background of code and keyboard keys |
-| `--prose-color-mark-bg` | the text color at 15% opacity | Background of highlights |
-| `--prose-color-border` | the text color | Lines of quotes, tables, rules and keyboard keys |
+| `--longread-font-size` | `1rem` | Body text. Every other size and gap follows it |
+| `--longread-leading` | `1.6` | Body line height. Others and gaps follow it |
+| `--longread-font-code` | `ui-monospace, monospace` | Font of code and keyboard keys |
+| `--longread-color-text` | inherited | Body text |
+| `--longread-color-strong` | inherited | Links, bold text, terms and table headers |
+| `--longread-color-heading` | inherited | Headings |
+| `--longread-color-caption` | inherited | Captions |
+| `--longread-color-code` | inherited | Text of code |
+| `--longread-color-code-bg` | transparent | Background of code and keyboard keys |
+| `--longread-color-mark-bg` | the text color at 15% opacity | Background of highlights |
+| `--longread-color-border` | the text color | Lines of quotes, tables, rules and keyboard keys |
 
 <sub><sup>1</sup> CSS has no private variables, so the stylesheet also defines a few that aren't listed here. Customize only the ones in this table, which keeps the text coherent between projects.</sub>
 
@@ -63,31 +63,24 @@ Mark a block of your own, such as an embed, with `data-block`. It gets the same 
 
 ### Exceptions
 
-Everything outside the settings is fixed. For an exception, write a rule such as `.prose h2`, which wins over Proza.
+Everything outside the settings is fixed. For an exception, write a rule such as `.longread h2`, which wins over Longread.
 
 ### Tailwind CSS
 
-Import it into the components layer, so utility classes override it. Put your own prose rules in the same layer, since a rule outside any layer wins over every rule in one:
+Import it into the components layer, so utility classes override it. Put your own text rules in the same layer, since a rule outside any layer wins over every rule in one:
 
 ```css
 @import 'tailwindcss';
-@import 'proza/prose.css' layer(components);
-@import './prose.css' layer(components);
+@import 'longread' layer(components);
+@import './text.css' layer(components);
 ```
-
-Proza uses the same class name as `@tailwindcss/typography`, so a project can use one or the other.
 
 ### Compact text
 
-`proza/compact.css` adds a `prose-compact` class that halves every gap, for short text such as a card or a summary:
-
-```css
-@import 'proza/prose.css';
-@import 'proza/compact.css';
-```
+Add the `longread-compact` class to halve every gap, for short text such as a card or a summary:
 
 ```html
-<div class="prose prose-compact">…</div>
+<div class="longread longread-compact">…</div>
 ```
 
 ### Wide tables
@@ -115,7 +108,7 @@ The other line heights are fractions of the body's, so one setting changes them 
 
 ### Gaps
 
-One line of body text, the font size times the line height, is the unit for every gap. That follows the idea of vertical rhythm, where [the line height is the base unit](https://betterwebtype.com/rhythm-in-web-typography/) for margins and padding. Proza doesn't lock text to a [baseline grid](https://alistapart.com/article/settingtypeontheweb/), which would need every size and gap to add up to whole lines.
+One line of body text, the font size times the line height, is the unit for every gap. That follows the idea of vertical rhythm, where [the line height is the base unit](https://betterwebtype.com/rhythm-in-web-typography/) for margins and padding. Longread doesn't lock text to a [baseline grid](https://alistapart.com/article/settingtypeontheweb/), which would need every size and gap to add up to whole lines.
 
 | Gap | Lines | Used |
 | --- | --- | --- |
@@ -152,4 +145,4 @@ Sizes are relative to the body text:
 
 ### Accessibility
 
-WCAG asks that a page keeps working when a reader raises [the line height to 1.5 and the space after paragraphs to twice the font size](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html). Proza sets no fixed heights on text, so it can grow. With the font size in `rem`, the text also follows the size a reader picked in the browser.
+WCAG asks that a page keeps working when a reader raises [the line height to 1.5 and the space after paragraphs to twice the font size](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html). Longread sets no fixed heights on text, so it can grow. With the font size in `rem`, the text also follows the size a reader picked in the browser.

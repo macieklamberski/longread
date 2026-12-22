@@ -1,43 +1,43 @@
 /*
- * Settings, such as --prose-font-size, are read with a fallback and never declared here, so a
+ * Settings, such as --longread-font-size, are read with a fallback and never declared here, so a
  * project can set them on any element above the text.
  */
-:where(.prose) {
+:where(.longread) {
   /*
    * Gaps are fractions of one line of body text, so they follow both the font size and the line
    * height. They are absolute lengths: an em margin would grow under large headings and shrink
    * around pre and blockquote.
    */
-  --prose-line: calc(var(--prose-font-size, 1rem) * var(--prose-leading, 1.6));
-  --prose-gap-xs: calc(var(--prose-line) * 0.25);
-  --prose-gap-sm: calc(var(--prose-line) * 0.375);
-  --prose-gap-md: calc(var(--prose-line) * 0.75);
-  --prose-gap-lg: var(--prose-line);
-  --prose-gap-xl: calc(var(--prose-line) * 1.25);
+  --longread-line: calc(var(--longread-font-size, 1rem) * var(--longread-leading, 1.6));
+  --longread-gap-xs: calc(var(--longread-line) * 0.25);
+  --longread-gap-sm: calc(var(--longread-line) * 0.375);
+  --longread-gap-md: calc(var(--longread-line) * 0.75);
+  --longread-gap-lg: var(--longread-line);
+  --longread-gap-xl: calc(var(--longread-line) * 1.25);
 }
 
 /*
  * Every element sits in :where(), so each rule has the specificity of one class. It beats a reset
- * such as `p { margin: 0 }` and loses to a project's `.prose p`. With specificity equal across
+ * such as `p { margin: 0 }` and loses to a project's `.longread p`. With specificity equal across
  * the file, the order of the rules decides.
  */
-.prose {
-  font-size: var(--prose-font-size, 1rem);
-  line-height: var(--prose-leading, 1.6);
-  color: var(--prose-color-text, inherit);
+.longread {
+  font-size: var(--longread-font-size, 1rem);
+  line-height: var(--longread-leading, 1.6);
+  color: var(--longread-color-text, inherit);
 
   /* Blocks. */
 
   :where(div, p, dl) {
-    margin-block: var(--prose-gap-md);
+    margin-block: var(--longread-gap-md);
   }
 
   /* Grouped content: the larger gaps collapse to the small one. */
 
   :where(figure, figcaption, li, dd, dt, th, td) > :where(*) {
-    --prose-gap-md: var(--prose-gap-sm);
-    --prose-gap-lg: var(--prose-gap-sm);
-    --prose-gap-xl: var(--prose-gap-sm);
+    --longread-gap-md: var(--longread-gap-sm);
+    --longread-gap-lg: var(--longread-gap-sm);
+    --longread-gap-xl: var(--longread-gap-sm);
   }
 
   /* Links. */
@@ -45,7 +45,7 @@
   :where(a) {
     padding-block: 0.25em;
     font-weight: 500;
-    color: var(--prose-color-strong, inherit);
+    color: var(--longread-color-strong, inherit);
     text-decoration-line: underline;
     text-decoration-thickness: min(0.1em, 3px);
     text-decoration-color: color-mix(in srgb, currentcolor 50%, transparent);
@@ -62,7 +62,7 @@
 
   :where(strong, b) {
     font-weight: 600;
-    color: var(--prose-color-strong, inherit);
+    color: var(--longread-color-strong, inherit);
   }
 
   :where(em, i) {
@@ -76,10 +76,10 @@
   /* Headings. */
 
   :where(h1, h2, h3, h4, h5, h6) {
-    margin-block: var(--prose-gap-xl) var(--prose-gap-md);
+    margin-block: var(--longread-gap-xl) var(--longread-gap-md);
     font-weight: 600;
-    line-height: max(var(--prose-leading, 1.6) * 0.75, 1.1);
-    color: var(--prose-color-heading, inherit);
+    line-height: max(var(--longread-leading, 1.6) * 0.75, 1.1);
+    color: var(--longread-color-heading, inherit);
   }
 
   :where(h1, h2, h3, h4, h5, h6) :where(strong, b) {
@@ -125,14 +125,14 @@
   /* Fragment targets stay clear of the top edge when jumped to. */
 
   :where([id], a[name]) {
-    scroll-margin-top: var(--prose-gap-xl);
+    scroll-margin-top: var(--longread-gap-xl);
   }
 
   /* Lists. */
 
   :where(ol, ul) {
     padding-inline-start: 1.5em;
-    margin-block: var(--prose-gap-md);
+    margin-block: var(--longread-gap-md);
   }
 
   :where(ul) {
@@ -185,20 +185,20 @@
   }
 
   :where(li) {
-    margin-block: var(--prose-gap-sm);
+    margin-block: var(--longread-gap-sm);
   }
 
   /* Definition lists. */
 
   :where(dt) {
-    margin-block-start: var(--prose-gap-md);
+    margin-block-start: var(--longread-gap-md);
     font-weight: 600;
-    color: var(--prose-color-strong, inherit);
+    color: var(--longread-color-strong, inherit);
   }
 
   :where(dd) {
     padding-inline-start: 1.5em;
-    margin-block-start: var(--prose-gap-xs);
+    margin-block-start: var(--longread-gap-xs);
     margin-inline-start: 0;
   }
 
@@ -206,8 +206,8 @@
 
   :where(hr) {
     height: 0;
-    margin-block: var(--prose-gap-xl);
-    border-color: var(--prose-color-border, currentcolor);
+    margin-block: var(--longread-gap-xl);
+    border-color: var(--longread-color-border, currentcolor);
     border-style: solid;
     border-width: 1px 0 0;
   }
@@ -216,25 +216,25 @@
 
   :where(blockquote) {
     padding-inline-start: 1.25em;
-    margin-block: var(--prose-gap-lg);
+    margin-block: var(--longread-gap-lg);
     margin-inline: 0.25em 0;
     font-size: 0.9375em;
     font-style: italic;
-    border-inline-start: calc(var(--prose-font-size, 1rem) * 0.25) solid
-      var(--prose-color-border, currentcolor);
+    border-inline-start: calc(var(--longread-font-size, 1rem) * 0.25) solid
+      var(--longread-color-border, currentcolor);
   }
 
   /* Code. */
 
   :where(code, pre, kbd) {
-    font-family: var(--prose-font-code, ui-monospace, monospace);
+    font-family: var(--longread-font-code, ui-monospace, monospace);
     font-size: 0.8em;
-    background-color: var(--prose-color-code-bg, transparent);
+    background-color: var(--longread-color-code-bg, transparent);
     border-radius: 0.2em;
   }
 
   :where(code, pre) {
-    color: var(--prose-color-code, inherit);
+    color: var(--longread-color-code, inherit);
   }
 
   :where(code, kbd) {
@@ -243,15 +243,15 @@
 
   :where(kbd) {
     box-shadow:
-      0 0 0 1px var(--prose-color-border, currentcolor),
-      0 2px 0 var(--prose-color-border, currentcolor);
+      0 0 0 1px var(--longread-color-border, currentcolor),
+      0 2px 0 var(--longread-color-border, currentcolor);
   }
 
   :where(pre) {
     padding: 0.75em 1em;
-    margin-block: var(--prose-gap-lg);
+    margin-block: var(--longread-gap-lg);
     font-weight: 400;
-    line-height: calc(var(--prose-leading, 1.6) * 1.0625);
+    line-height: calc(var(--longread-leading, 1.6) * 1.0625);
     overflow-wrap: break-word;
     white-space: pre-wrap;
   }
@@ -286,7 +286,10 @@
   :where(mark) {
     padding: 0.1em 0.2em;
     color: inherit;
-    background-color: var(--prose-color-mark-bg, color-mix(in srgb, currentcolor 15%, transparent));
+    background-color: var(
+      --longread-color-mark-bg,
+      color-mix(in srgb, currentcolor 15%, transparent)
+    );
     border-radius: 0.2em;
   }
 
@@ -295,7 +298,7 @@
   :where(img, picture, video, audio[controls]) {
     display: block;
     max-width: 100%;
-    margin-block: var(--prose-gap-lg);
+    margin-block: var(--longread-gap-lg);
   }
 
   :where(img, video) {
@@ -307,44 +310,44 @@
   }
 
   :where(figure) {
-    margin-block: var(--prose-gap-lg);
+    margin-block: var(--longread-gap-lg);
     margin-inline: 0;
   }
 
   :where(figcaption) {
-    margin-block: var(--prose-gap-sm);
+    margin-block: var(--longread-gap-sm);
     font-size: 0.875em;
-    line-height: calc(var(--prose-leading, 1.6) * 0.9375);
-    color: var(--prose-color-caption, inherit);
+    line-height: calc(var(--longread-leading, 1.6) * 0.9375);
+    color: var(--longread-color-caption, inherit);
   }
 
   /* Tables. */
 
   :where(table) {
     width: 100%;
-    margin-block: var(--prose-gap-xl);
+    margin-block: var(--longread-gap-xl);
     font-size: 0.9375em;
-    line-height: var(--prose-leading, 1.6);
+    line-height: var(--longread-leading, 1.6);
     border-collapse: collapse;
   }
 
   :where(thead, tbody tr:not(:last-child)) {
-    border-block-end: 1px solid var(--prose-color-border, currentcolor);
+    border-block-end: 1px solid var(--longread-color-border, currentcolor);
   }
 
   :where(tfoot) {
-    border-block-start: 1px solid var(--prose-color-border, currentcolor);
+    border-block-start: 1px solid var(--longread-color-border, currentcolor);
   }
 
   :where(th, td) {
-    padding: var(--prose-gap-sm);
+    padding: var(--longread-gap-sm);
     vertical-align: baseline;
     text-align: start;
   }
 
   :where(th) {
     font-weight: 600;
-    color: var(--prose-color-strong, inherit);
+    color: var(--longread-color-strong, inherit);
   }
 
   :where(th, td):where(:first-child) {
@@ -368,13 +371,13 @@
   /* A project's own block. */
 
   :where([data-block]) {
-    margin-block: var(--prose-gap-lg);
+    margin-block: var(--longread-gap-lg);
   }
 
   /* A wrapper that scrolls a wide table sideways. */
 
   :where([data-table]) {
-    margin-block: var(--prose-gap-xl);
+    margin-block: var(--longread-gap-xl);
     overflow: auto hidden;
   }
 
@@ -389,7 +392,7 @@
   }
 
   :where(h1, h2, h3, h4, h5, h6) + :where(h1, h2, h3, h4, h5, h6) {
-    margin-block-start: var(--prose-gap-md);
+    margin-block-start: var(--longread-gap-md);
   }
 
   :where(th, td) > :where(:first-child) {
@@ -414,5 +417,14 @@
   > :last-child > :last-child > :last-child,
   > :last-child > :last-child > :last-child > :last-child {
     margin-block-end: 0;
+  }
+}
+
+/* Halves every gap, for short text such as a card or a summary. */
+.longread-compact {
+  --longread-line: calc(var(--longread-font-size, 1rem) * var(--longread-leading, 1.6) * 0.5);
+
+  :where(li) {
+    margin-block: 0;
   }
 }
