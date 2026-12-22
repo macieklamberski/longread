@@ -36,7 +36,7 @@ Set a variable on the prose element or on any element above it:
 | Variable<sup>1</sup> | Default | Sets |
 | --- | --- | --- |
 | `--prose-font-size` | `1rem` | Body text. Every other size and gap follows it |
-| `--prose-leading` | `1.6` | Line height of body text. Every other line height and gap follows it |
+| `--prose-leading` | `1.6` | Body line height. Others and gaps follow it |
 | `--prose-font-code` | `ui-monospace, monospace` | Font of code and keyboard keys |
 | `--prose-color-text` | inherited | Body text |
 | `--prose-color-strong` | inherited | Links, bold text, terms and table headers |
