@@ -365,6 +365,12 @@
     padding-block-end: 0;
   }
 
+  /* A project's own block. */
+
+  :where([data-block]) {
+    margin-block: var(--prose-gap-lg);
+  }
+
   /* A wrapper that scrolls a wide table sideways. */
 
   :where([data-table]) {

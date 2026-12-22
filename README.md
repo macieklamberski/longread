@@ -33,7 +33,7 @@ Set a variable on the prose element or on any element above it:
 }
 ```
 
-| Variable | Default | Sets |
+| Variable<sup>1</sup> | Default | Sets |
 | --- | --- | --- |
 | `--prose-font-size` | `1rem` | Body text. Every other size and gap follows it |
 | `--prose-leading` | `1.6` | Line height of body text. Every gap follows it |
@@ -47,15 +47,21 @@ Set a variable on the prose element or on any element above it:
 | `--prose-color-mark-bg` | the text color at 15% opacity | Background of highlights |
 | `--prose-color-border` | the text color | Lines of quotes, tables, rules and keyboard keys |
 
+<sub><sup>1</sup> CSS has no private variables, so the stylesheet also defines a few that aren't listed here. Customize only the ones in this table, which keeps the text coherent between projects.</sub>
+
 Give the font size an absolute unit such as `rem`, and the line height a plain number. An `em` size would make the gaps differ between elements, and a line height with a unit breaks them.
 
 Changing the line height alone makes the whole text denser or looser, since every gap is a fraction of a line.
 
-### Exceptions
+### Custom blocks
 
-Everything else is fixed. For an exception, write a rule such as `.prose h2`, which wins over Proza.
+Mark a block of your own, such as an embed, with `data-block`. It gets the same gap as a code block or a quote, smaller inside figures and lists, and none where the text starts or ends:
 
-Blocks of your own need a margin too. Write it in `:where()`, so Proza can still remove the margin when the block comes first or last, and read the gap from Proza, so it shrinks inside figures and lists:
+```html
+<div class="embed" data-block>…</div>
+```
+
+When the HTML can't be changed, set the margin in CSS. Write it in `:where()`, so Proza can still remove it at the start and the end:
 
 ```css
 .prose :where(.embed) {
@@ -64,6 +70,10 @@ Blocks of your own need a margin too. Write it in `:where()`, so Proza can still
 ```
 
 Proza calculates the gaps from the font size and the line height, so change those two instead of a gap.
+
+### Exceptions
+
+Everything outside the settings is fixed. For an exception, write a rule such as `.prose h2`, which wins over Proza.
 
 ### Tailwind CSS
 
