@@ -39,6 +39,6 @@
     "prepare": "lefthook install"
   },
   "devDependencies": {
-    "kvalita": "^1.54.0"
+    "kvalita": "^1.55.0"
   }
 }
